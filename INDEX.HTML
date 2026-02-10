@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chá da Noiva: Sra. Caparol - Dashboard</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F9F7F5; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .task-completed { text-decoration: line-through; opacity: 0.5; }
+        
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; padding: 0; }
+            .shadow-sm { shadow: none !important; }
+            .container { max-width: 100% !important; border: none !important; }
+            aside { border-left: none !important; border-top: 1px solid #eee; width: 100% !important; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #C05A3E; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-slate-800 p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto bg-white shadow-sm border border-slate-100 rounded-xl overflow-hidden container">
+        
+        <!-- Cabeçalho -->
+        <header class="bg-white border-b-2 border-[#C05A3E] p-10 text-center relative">
+            <div class="absolute top-4 right-8 flex gap-3 no-print">
+                <button onclick="window.print()" class="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#1B263B] hover:opacity-70 transition-opacity font-bold">
+                    <i data-lucide="printer" class="w-4 h-4"></i> Imprimir Dashboard
+                </button>
+            </div>
+
+            <div class="flex justify-center mb-4">
+                <i data-lucide="heart" class="text-[#C05A3E] opacity-50 w-8 h-8"></i>
+            </div>
+            
+            <h1 class="font-serif text-4xl md:text-5xl text-[#C05A3E] mb-2 italic">
+                Chá da Noiva: Sra. Caparol
+            </h1>
+            <p class="text-[#1B263B] font-light text-xl tracking-[0.2em] uppercase mb-8">
+                Gestão Estratégica: Thaís & Maria Júlia
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-[#1B263B] font-semibold border-t border-slate-100 pt-8 uppercase tracking-widest">
+                <div class="flex flex-col items-center gap-2">
+                    <i data-lucide="calendar" class="text-[#C05A3E] w-5 h-5"></i>
+                    <span>Evento: 21 / 02 / 2026</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <i data-lucide="map-pin" class="text-[#C05A3E] w-5 h-5"></i>
+                    <span class="max-w-[200px]">Grã Parque Condomínio – Capela</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <i data-lucide="clock" class="text-[#C05A3E] w-5 h-5"></i>
+                    <span>Hoje: 25/01 (D-27)</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Barra de Progresso -->
+        <div class="bg-[#1B263B] px-8 py-2 flex justify-between items-center text-white text-[10px] uppercase tracking-widest font-bold">
+            <span>Estado do Planeamento</span>
+            <span id="progress-text">0% Concluído</span>
+        </div>
+        <div class="h-1 bg-slate-100 w-full">
+            <div id="progress-bar" class="h-full bg-[#C05A3E] transition-all duration-700" style="width: 0%"></div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row">
+            
+            <!-- Área Principal: Tarefas e Convidadas -->
+            <main class="flex-1 p-8">
+                <div id="tasks-container" class="space-y-12">
+                    <!-- Dinamicamente preenchido pelo JS -->
+                </div>
+
+                <!-- Quadro de Convidadas -->
+                <section class="mt-12 bg-white rounded-xl border border-[#C05A3E]/20 overflow-hidden shadow-sm">
+                    <div class="bg-[#F9F7F5] p-6 border-b border-[#C05A3E]/10 flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="user-check" class="text-[#C05A3E] w-6 h-6"></i>
+                            <h2 class="font-serif text-2xl text-[#1B263B]">Checklist de Convidadas</h2>
+                        </div>
+                        <div class="flex items-center gap-2 bg-[#1B263B] text-white px-3 py-1 rounded-full">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                            <span id="guest-count" class="text-[10px] font-bold uppercase tracking-widest">0 / 23 Presentes</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-8">
+                        <div id="guest-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4">
+                            <!-- Dinamicamente preenchido pelo JS -->
+                        </div>
+                    </div>
+                    
+                    <div class="bg-[#F9F7F5]/30 p-4 border-t border-[#C05A3E]/5 text-center italic">
+                        <p class="text-[9px] text-slate-400 uppercase tracking-widest">
+                            Clique no nome da convidada para marcar a sua chegada ou confirmação final.
+                        </p>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Sidebar Lateral: Compras -->
+            <aside class="w-full lg:w-96 bg-[#F9F7F5] p-8 border-l border-slate-100 no-print">
+                <div class="sticky top-8">
+                    <div class="flex items-center gap-3 mb-8">
+                        <i data-lucide="shopping-cart" class="text-[#C05A3E] w-6 h-6"></i>
+                        <h2 class="font-serif text-2xl text-[#1B263B]">Checklist de Compra</h2>
+                    </div>
+                    
+                    <div id="shopping-container" class="space-y-8">
+                        <!-- Dinamicamente preenchido pelo JS -->
+                    </div>
+
+                    <div class="p-6 bg-[#1B263B] rounded-xl text-center shadow-sm mt-12">
+                        <p class="text-white text-[10px] uppercase font-bold tracking-widest leading-relaxed">
+                            Sra. Caparol 2026 <br/>
+                            <span class="text-[#C05A3E] opacity-90 italic">Lista de Insumos</span>
+                        </p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="bg-white border-t border-slate-100 p-8 text-center">
+            <p class="text-[#1B263B] text-[10px] uppercase tracking-[0.5em] font-bold opacity-30 mb-2">
+                Organização • Thaís Vamture & Maria Júlia
+            </p>
+            <div class="flex justify-center gap-6 text-[9px] text-slate-400 font-bold uppercase tracking-widest">
+                <span>Harmonia</span>
+                <span>•</span>
+                <span>Comunhão</span>
+                <span>•</span>
+                <span>Felicidade</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Dados das Tarefas
+        const data = {
+            tasks: {
+                'Tarefas de Thaís Vamture (Comida/Decor/Mensagens)': [
+                    { id: 1, text: '26/01 - Definir cardápio final e lista de fornecedores', completed: true, responsible: 'Thaís' },
+                    { id: 2, text: '30/01 - Comprar itens de decoração Country Clássico (Terracota)', completed: false, responsible: 'Thaís' },
+                    { id: 4, text: '10/02 - Comprar bebidas (Espumante, Águas, Sucos)', completed: false, responsible: 'Thaís' },
+                    { id: 901, text: '12/02 - Fazer a playlist para 4h de evento', completed: false, responsible: 'Thaís' },
+                    { id: 5, text: '15/02 - Enviar Mensagem Geral no grupo (Localização/Dress Code)', completed: false, responsible: 'Thaís' },
+                    { id: 6, text: '20/02 - Check-in com buffet e entrega de insumos', completed: false, responsible: 'Thaís' },
+                    { id: 8, text: '21/02 - Organização final da mesa de buffet', completed: false, responsible: 'Thaís' },
+                    { id: 904, text: '21/02 - Preparar todas as comidas e bebidas do evento', completed: false, responsible: 'Thaís' },
+                    { id: 900, text: '21/02 - Gravar todo o evento', completed: false, responsible: 'Thaís' },
+                    { id: 16, text: '22/02 - Pós-evento: Envio de fotos e agradecimento geral', completed: false, responsible: 'Thaís' }
+                ],
+                'Tarefas de Maria Júlia (Gestão/Brincadeiras)': [
+                    { id: 9, text: '25/01 - Reunião de alinhamento com a Noiva', completed: true, responsible: 'Maria Júlia' },
+                    { id: 12, text: '25/01 - Fechamento oficial da lista de confirmação (RSVP)', completed: false, responsible: 'Maria Júlia' },
+                    { id: 10, text: '28/01 - Criar roteiro detalhado das brincadeiras', completed: false, responsible: 'Maria Júlia' },
+                    { id: 902, text: '01/02 - Organizar Kit Higiene e Limpeza', completed: false, responsible: 'Maria Júlia' },
+                    { id: 13, text: '18/02 - Impressão de materiais para as brincadeiras', completed: false, responsible: 'Maria Júlia' },
+                    { id: 7, text: '21/02 - Montagem da Decoração na Capela', completed: false, responsible: 'Maria Júlia' },
+                    { id: 14, text: '21/02 - Condução e abertura do cronograma', completed: false, responsible: 'Maria Júlia' },
+                    { id: 15, text: '21/02 - Encerramento e entrega de lembrancinhas', completed: false, responsible: 'Maria Júlia' }
+                ],
+                'Diário de Mensagens (Responsável: Thaís)': [
+                    { id: 101, text: '25/01 - Mensagem 01: Contagem regressiva, convite e avisos', completed: true },
+                    { id: 102, text: '26/01 - Comunicado sobre Arrecadação de R$50,00', completed: false },
+                    { id: 103, text: '27/01 - Mensagem 03: Spoiler da Playlist', completed: false },
+                    { id: 104, text: '28/01 - Lembrete da arrecadação até 15/02', completed: false },
+                    { id: 105, text: '29/01 - Mensagem 05: Foto antiga da noiva', completed: false },
+                    { id: 106, text: '30/01 - Mensagem 06: Dica sobre o menu', completed: false },
+                    { id: 107, text: '31/01 - Mensagem 07: Foto dos preparativos', completed: false },
+                    { id: 108, text: '01/02 - Mensagem 08: Faltam 20 dias!', completed: false },
+                    { id: 109, text: '02/02 - Mensagem 09: Enquete primeiro encontro', completed: false },
+                    { id: 110, text: '03/02 - Mensagem 10: Dica acessório country', completed: false },
+                    { id: 119, text: '12/02 - Dica maquilhagem para o casamento', completed: false },
+                    { id: 122, text: '15/02 - Hoje é o último dia para a arrecadação', completed: false },
+                    { id: 128, text: '21/02 - Mensagem 28: CHEGOU O DIA DA SRA. CAPAROL!', completed: false }
+                ]
+            },
+            shopping: {
+                'Bebidas': [
+                    { id: 301, text: 'Café', completed: false },
+                    { id: 302, text: 'Chá de Hortelã e Mate', completed: false },
+                    { id: 303, text: 'Suco de Abacaxi com Hortelã', completed: false },
+                    { id: 304, text: 'Suco de Morango', completed: false },
+                    { id: 305, text: 'Água Aromatizada', completed: false },
+                    { id: 306, text: 'Espumante', completed: false }
+                ],
+                'Petiscos / Finger Foods': [
+                    { id: 401, text: 'Mini sanduíches de frango', completed: false },
+                    { id: 402, text: 'Mini sanduíches presunto/queijo', completed: false },
+                    { id: 403, text: 'Torradinhas (Patê ervas/Tomate seco)', completed: false },
+                    { id: 404, text: 'Salgadinhos fritos', completed: false },
+                    { id: 405, text: 'Frios da padaria', completed: false }
+                ],
+                'Doces / Sobremesas': [
+                    { id: 501, text: 'Brigadeiro e Beijinho', completed: false },
+                    { id: 502, text: '20 Mini Cupcakes', completed: false },
+                    { id: 503, text: '1 Bolo seco de chocolate', completed: false },
+                    { id: 504, text: '1 Bolo seco de laranja', completed: false }
+                ],
+                'Frutas Frescas': [
+                    { id: 601, text: 'Melancia', completed: false }, { id: 602, text: 'Cereja', completed: false },
+                    { id: 603, text: 'Uva', completed: false }, { id: 604, text: 'Maçã', completed: false },
+                    { id: 605, text: 'Morango', completed: false }, { id: 606, text: 'Manga', completed: false },
+                    { id: 607, text: 'Kiwi', completed: false }
+                ]
+            },
+            guests: [
+                "Thais Vamture", "Maria Julia", "Andreza", "Heloisa", "Joyce Camilo", 
+                "Raquel Ribeiro", "Tia Lucia", "Rosana", "Pastora da Ana Lucia", 
+                "Talia", "Gabriela", "Heloise", "Maiara", "Ana Paula", "Tia Jéssica", 
+                "Natasha", "Regiane", "Tia Daiane", "Luana Prado", "Luiza Silvestre",
+                "Rita", "Natalia", "Viviane"
+            ].map((name, idx) => ({ id: 700 + idx, name, completed: false }))
+        };
+
+        function renderTasks() {
+            const container = document.getElementById('tasks-container');
+            container.innerHTML = '';
+            
+            Object.entries(data.tasks).forEach(([category, items]) => {
+                const isMsg = category.includes('Mensagens');
+                const section = document.createElement('section');
+                if(isMsg) section.className = 'bg-[#F9F7F5]/60 p-8 rounded-xl border border-dashed border-[#1B263B]/10';
+                
+                let icon = 'flower-2';
+                if(category.includes('Maria')) icon = 'users';
+                if(isMsg) icon = 'message-circle';
+
+                section.innerHTML = `
+                    <div class="flex items-center gap-3 mb-6 pb-2 border-b-2 border-[#C05A3E]/20">
+                        <i data-lucide="${icon}" class="w-5 h-5 text-[#C05A3E]"></i>
+                        <h2 class="font-serif text-2xl text-[#1B263B]">${category}</h2>
+                    </div>
+                    <div class="grid ${isMsg ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3' : 'grid-cols-1 gap-y-4'}">
+                        ${items.map(item => `
+                            <div onclick="toggleItem('tasks', '${category}', ${item.id})" class="group flex items-center justify-between p-3 rounded-lg hover:bg-white hover:shadow-sm transition-all cursor-pointer border-b border-slate-50">
+                                <div class="flex items-start gap-3 overflow-hidden">
+                                    <span class="shrink-0 mt-0.5">
+                                        <i data-lucide="${item.completed ? 'check-circle-2' : 'circle'}" class="w-[18px] h-[18px] ${item.completed ? 'text-[#1B263B]' : 'text-slate-300 group-hover:text-[#C05A3E]'}"></i>
+                                    </span>
+                                    <span class="text-xs leading-relaxed ${item.completed ? 'task-completed text-slate-400' : 'text-slate-700 font-medium'}">${item.text}</span>
+                                </div>
+                                ${item.responsible ? `<span class="text-[8px] font-bold text-[#1B263B]/30 uppercase tracking-tighter ml-2 shrink-0 bg-slate-100 px-1.5 py-0.5 rounded">${item.responsible.split(' ')[0]}</span>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(section);
+            });
+            lucide.createIcons();
+            updateProgress();
+        }
+
+        function renderGuests() {
+            const list = document.getElementById('guest-list');
+            list.innerHTML = data.guests.map((guest, index) => `
+                <div onclick="toggleItem('guests', null, ${guest.id})" class="flex items-center gap-3 p-2 border-b border-slate-50 hover:bg-[#F9F7F5] rounded transition-colors group cursor-pointer">
+                    <i data-lucide="${guest.completed ? 'check-circle-2' : 'circle'}" class="w-4 h-4 ${guest.completed ? 'text-[#1B263B]' : 'text-slate-300'}"></i>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[#C05A3E] font-serif font-bold italic opacity-30 group-hover:opacity-100 text-xs shrink-0">${String(index + 1).padStart(2, '0')}</span>
+                        <span class="text-slate-700 font-medium tracking-wide uppercase text-[10px] ${guest.completed ? 'line-through opacity-50' : ''}">${guest.name}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            const presentCount = data.guests.filter(g => g.completed).length;
+            document.getElementById('guest-count').innerText = `${presentCount} / ${data.guests.length} Presentes`;
+            lucide.createIcons();
+        }
+
+        function renderShopping() {
+            const container = document.getElementById('shopping-container');
+            container.innerHTML = Object.entries(data.shopping).map(([category, items]) => {
+                let icon = 'coffee';
+                if(category.includes('Finger')) icon = 'pizza';
+                if(category.includes('Doces')) icon = 'cake';
+                if(category.includes('Frutas')) icon = 'apple';
+
+                return `
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2 border-b border-[#C05A3E]/20 pb-1">
+                            <i data-lucide="${icon}" class="w-3.5 h-3.5 text-[#C05A3E]"></i>
+                            <h3 class="text-[10px] font-bold uppercase tracking-widest text-[#1B263B]">${category}</h3>
+                        </div>
+                        <div class="grid grid-cols-1 gap-1">
+                            ${items.map(item => `
+                                <div onclick="toggleItem('shopping', '${category}', ${item.id})" class="flex items-center gap-3 p-1 cursor-pointer group">
+                                    <i data-lucide="${item.completed ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5 ${item.completed ? 'text-[#1B263B]' : 'text-slate-300 group-hover:text-[#C05A3E]'}"></i>
+                                    <span class="text-[11px] leading-tight ${item.completed ? 'line-through text-slate-400' : 'text-slate-600 font-medium'}">${item.text}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function toggleItem(type, category, id) {
+            if (type === 'tasks') {
+                data.tasks[category] = data.tasks[category].map(i => i.id === id ? {...i, completed: !i.completed} : i);
+                renderTasks();
+            } else if (type === 'guests') {
+                data.guests = data.guests.map(i => i.id === id ? {...i, completed: !i.completed} : i);
+                renderGuests();
+            } else if (type === 'shopping') {
+                data.shopping[category] = data.shopping[category].map(i => i.id === id ? {...i, completed: !i.completed} : i);
+                renderShopping();
+            }
+        }
+
+        function updateProgress() {
+            const all = Object.values(data.tasks).flat();
+            const completed = all.filter(t => t.completed).length;
+            const percentage = Math.round((completed / all.length) * 100);
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-text').innerText = percentage + '% Concluído';
+        }
+
+        // Init
+        window.onload = () => {
+            renderTasks();
+            renderGuests();
+            renderShopping();
+        };
+    </script>
+</body>
+</html>
